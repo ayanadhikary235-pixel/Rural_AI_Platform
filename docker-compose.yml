@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  ai-service:
+    build: ./ai-ml
+    ports:
+      - "8001:8001"
+
+  postgres:
+    image: timescale/timescaledb:latest-pg14
+    environment:
+      POSTGRES_DB: rural
+      POSTGRES_USER: rural
+      POSTGRES_PASSWORD: rural
+    ports:
+      - "5432:5432"

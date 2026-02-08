@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rural-ai
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rural-ai
+  template:
+    metadata:
+      labels:
+        app: rural-ai
+    spec:
+      containers:
+      - name: ai-service
+        image: rural/ai-service:latest
+        ports:
+        - containerPort: 8001
+        resources:
+          limits:
+            cpu: "2"
+            memory: "4Gi"
+          requests:
+            cpu: "500m"
+            memory: "1Gi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rural-ai
+spec:
+  selector:
+    app: rural-ai
+  ports:
+  - port: 8001
+    targetPort: 8001

@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rural-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rural-frontend
+  template:
+    metadata:
+      labels:
+        app: rural-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: rural/frontend-web:latest
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rural-frontend
+spec:
+  selector:
+    app: rural-frontend
+  ports:
+  - port: 80
+    targetPort: 80

@@ -1,0 +1,6 @@
+requests
+paho-mqtt
+gpiozero
+adafruit-circuitpython-dht
+RPi.GPIO
+python-dotenv
